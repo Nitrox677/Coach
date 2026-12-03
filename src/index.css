@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #090d13;
+  --color-card: #121821;
+  --color-card2: #1a222d;
+  --color-line: #263040;
+  --color-muted: #8b98aa;
+  --color-accent: #34d399;
+  --color-accent2: #22d3ee;
+}
+
+html, body, #root {
+  color: #e8edf3;
+  min-height: 100%;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+}
+
+html { background: var(--color-bg); }
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* halos de couleur discrets en haut de l'écran */
+  background:
+    radial-gradient(600px 300px at 10% -5%, rgba(52, 211, 153, 0.12), transparent 70%),
+    radial-gradient(500px 300px at 100% 0%, rgba(56, 189, 248, 0.10), transparent 70%),
+    var(--color-bg);
+  background-attachment: fixed;
+}
+
+button { touch-action: manipulation; }
+
+.safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom) + 0.5rem); }
+
+/* Texte en dégradé pour les titres forts */
+.text-gradient {
+  background: linear-gradient(90deg, #34d399, #22d3ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Barres de défilement horizontales invisibles (puces d'exercices) */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
